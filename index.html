@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リプバトル サポート</title>
+  <meta name="description" content="リプバトル – X風リプライバトルで論破力を鍛えるiOSアプリのサポートページ。よくある質問・プライバシーポリシー・お問い合わせ。">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-card: #f7f7f7;
+      --text: #0f1419;
+      --text-muted: #536471;
+      --accent: #1d9bf0;
+      --accent-dim: rgba(29,155,240,0.12);
+      --border: rgba(0,0,0,0.08);
+      --thread-line: #cfd9de;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0a0f;
+        --bg-card: #15161c;
+        --text: #e7e9ea;
+        --text-muted: #71767b;
+        --accent: #1d9bf0;
+        --accent-dim: rgba(29,155,240,0.15);
+        --border: rgba(255,255,255,0.07);
+        --thread-line: #2f3336;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 52px;
+    }
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    header h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+    nav { margin-left: auto; display: flex; }
+    nav a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover { background: var(--accent-dim); color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 52px 0 44px; text-align: center; }
+    .hero-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--accent) 0%, #0070cc 100%);
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(29,155,240,0.3);
+    }
+    .hero h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .hero p { font-size: 15px; color: var(--text-muted); max-width: 400px; margin: 0 auto; }
+
+    /* Section label */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* FAQ */
+    .faq-section { padding: 8px 0 48px; }
+    .thread-list { list-style: none; }
+    .thread-item { display: flex; }
+    .thread-col { display: flex; flex-direction: column; align-items: center; width: 44px; flex-shrink: 0; }
+    .thread-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .thread-line { width: 2px; background: var(--thread-line); flex: 1; min-height: 16px; margin-top: 4px; }
+    .thread-item:last-child .thread-line { display: none; }
+    .thread-body { flex: 1; padding: 2px 0 24px 12px; }
+    .faq-q { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
+    .faq-a { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+    .faq-a strong { color: var(--text); font-weight: 600; }
+    .faq-a a { color: var(--accent); text-decoration: none; }
+
+    /* Contact */
+    .contact-section { border-top: 1px solid var(--border); padding: 40px 0 60px; }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-card h3 { font-size: 17px; font-weight: 700; }
+    .contact-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      transition: opacity 0.15s;
+      align-self: flex-start;
+    }
+    .contact-link:hover { opacity: 0.85; }
+
+    /* Divider */
+    .page-divider { border: none; border-top: 6px solid var(--bg-card); margin: 0; }
+
+    /* Privacy */
+    .privacy-section { padding: 52px 0 64px; }
+    .privacy-section h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .privacy-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 40px; }
+    .privacy-block { margin-bottom: 36px; }
+    .privacy-block h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .privacy-block h3::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .privacy-block p, .privacy-block li { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+    .privacy-block ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .privacy-block li::before { content: '・'; color: var(--accent); margin-right: 2px; }
+    .privacy-block a { color: var(--accent); text-decoration: none; }
+    .privacy-block a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 20px 0; text-align: center; }
+    footer p { font-size: 12px; color: var(--text-muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="header-icon">⚔️</div>
+      <h1>リプバトル</h1>
+      <nav>
+        <a href="#support">サポート</a>
+        <a href="#privacy">プライバシー</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="support">
+    <div class="container">
+
+      <section class="hero">
+        <div class="hero-icon">💬</div>
+        <h2>論破トレーニング、<br>はじめよう。</h2>
+        <p>X（旧Twitter）風のリプライバトルで、論理的思考力と反論力を鍛えるiOSアプリです。</p>
+      </section>
+
+      <section class="faq-section">
+        <p class="section-label">よくある質問</p>
+        <ul class="thread-list">
+
+          <li class="thread-item">
+            <div class="thread-col">
+              <div class="thread-avatar">❓</div>
+              <div class="thread-line"></div>
+            </div>
+            <div class="thread-body">
+              <p class="faq-q">アプリの基本的な遊び方を教えてください</p>
+              <p class="faq-a">ホーム画面でバトルを開始すると、お題と立場（賛成／反対）がルーレットで決まります。AIキャラクターと<strong>3往復のリプライバトル</strong>を行い、終了後に400点満点でスコア評価されます。280点以上で勝利です。</p>
+            </div>
+          </li>
+
+          <li class="thread-item">
+            <div class="thread-col">
+              <div class="thread-avatar">🏆</div>
+              <div class="thread-line"></div>
+            </div>
+            <div class="thread-body">
+              <p class="faq-q">称号（ランク）はどうやって上がりますか？</p>
+              <p class="faq-a">バトルに勝利するごとに累計勝利数が増え、自動的にランクアップします。ルーキー🌱→ビギナー⚔️→中級者🗣️→上級者🔥→エキスパート💎→レジェンド👑の6段階があります。</p>
+            </div>
+          </li>
+
+          <li class="thread-item">
+            <div class="thread-col">
+              <div class="thread-avatar">💳</div>
+              <div class="thread-line"></div>
+            </div>
+            <div class="thread-body">
+              <p class="faq-q">サブスクリプションの内容を教えてください</p>
+              <p class="faq-a">月額¥680のサブスクリプションでご利用いただけます。App Storeのサブスクリプション管理画面からいつでもキャンセル可能です。課金はAppleを通じて行われ、当アプリが直接カード情報を取得することはありません。</p>
+            </div>
+          </li>
+
+          <li class="thread-item">
+            <div class="thread-col">
+              <div class="thread-avatar">🤖</div>
+              <div class="thread-line"></div>
+            </div>
+            <div class="thread-body">
+              <p class="faq-q">AIキャラクターは何人いますか？</p>
+              <p class="faq-a">現在<strong>7名</strong>のキャラクターが登場します。強さは★〜★★★★★で設定されており、最強キャラ「ひろあき」との対戦は特に歯ごたえがあります。</p>
+            </div>
+          </li>
+
+          <li class="thread-item">
+            <div class="thread-col">
+              <div class="thread-avatar">📊</div>
+              <div class="thread-line"></div>
+            </div>
+            <div class="thread-body">
+              <p class="faq-q">スコアの採点基準は？</p>
+              <p class="faq-a">論点の的確さ・説得力・反論への対応・情報密度の<strong>4項目</strong>を各100点満点で採点します。相手の論理の穴を突く・前提を崩す戦略は高く評価されます。単に短い返答をしても得点にはなりません。</p>
+            </div>
+          </li>
+
+          <li class="thread-item">
+            <div class="thread-col">
+              <div class="thread-avatar">🔔</div>
+              <div class="thread-line"></div>
+            </div>
+            <div class="thread-body">
+              <p class="faq-q">広告について教えてください</p>
+              <p class="faq-a">アプリ内ではGoogle AdMobによる広告が表示される場合があります。広告に関するデータの取り扱いは<a href="#privacy">プライバシーポリシー</a>をご覧ください。</p>
+            </div>
+          </li>
+
+        </ul>
+      </section>
+
+      <section class="contact-section">
+        <p class="section-label">お問い合わせ</p>
+        <div class="contact-card">
+          <h3>サポートへのご連絡</h3>
+          <p>ご不明な点・不具合のご報告・ご要望はメールにてお受けしています。お気軽にご連絡ください。通常2〜3営業日以内にご返信します。</p>
+          <a class="contact-link" href="mailto:tajimaru1209@gmail.com">
+            ✉️ メールで問い合わせる
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <hr class="page-divider">
+
+  <div id="privacy">
+    <div class="container">
+      <section class="privacy-section">
+        <p class="section-label">プライバシーポリシー</p>
+        <h2>プライバシーポリシー</h2>
+        <p class="privacy-meta">制定日：2026年7月28日　／　開発者：田島 宏昭</p>
+
+        <div class="privacy-block">
+          <h3>基本方針</h3>
+          <p>リプバトル（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の適切な保護に努めます。本ポリシーは、本アプリが収集する情報とその利用目的について説明します。</p>
+        </div>
+
+        <div class="privacy-block">
+          <h3>収集する情報</h3>
+          <ul>
+            <li><strong>プロフィール情報（表示名・ハンドル・アイコン画像）</strong>：ユーザーが任意で入力したもので、端末内にのみ保存されます。外部サーバーへの送信は行いません。</li>
+            <li><strong>バトル戦績（勝敗・スコア）</strong>：端末内にのみ保存されます。外部サーバーへの送信は行いません。</li>
+            <li><strong>バトル中のテキスト</strong>：AIキャラクターの返答生成・スコア評価のためにOpenAI APIへ送信されます。送信はHTTPS経由で暗号化され、当開発者のサーバー（Firebase Functions）を経由します。会話内容はサーバー側に保存されません。</li>
+          </ul>
+        </div>
+
+        <div class="privacy-block">
+          <h3>広告（Google AdMob）</h3>
+          <p>本アプリはGoogle AdMobを使用した広告を表示します。AdMobは広告配信のために端末の広告識別子（IDFA）・IPアドレス・アプリ利用状況などを収集することがあります。詳細はGoogleのプライバシーポリシーをご確認ください。</p>
+          <ul>
+            <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a></li>
+          </ul>
+        </div>
+
+        <div class="privacy-block">
+          <h3>サブスクリプション・購入情報</h3>
+          <p>課金処理はAppleのIn-App Purchase（StoreKit）を通じて行われます。クレジットカード情報などの決済情報は当開発者には一切共有されません。</p>
+        </div>
+
+        <div class="privacy-block">
+          <h3>フォトライブラリへのアクセス</h3>
+          <p>プロフィールアイコンの設定時にのみ写真ライブラリへのアクセスを求めます。選択した画像は端末内にのみ保存され、外部へのアップロードは行いません。</p>
+        </div>
+
+        <div class="privacy-block">
+          <h3>第三者への情報提供</h3>
+          <p>法令に基づく場合を除き、収集した情報を第三者に販売・提供することはありません。</p>
+        </div>
+
+        <div class="privacy-block">
+          <h3>お問い合わせ</h3>
+          <p>プライバシーポリシーに関するご質問は、下記までご連絡ください。<br>
+          <a href="mailto:tajimaru1209@gmail.com">tajimaru1209@gmail.com</a></p>
+        </div>
+
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 リプバトル. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
